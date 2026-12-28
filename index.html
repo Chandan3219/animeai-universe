@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimeAI Universe — Anime Film & Series Studio</title>
+<style>
+:root{--bg:#090713;--panel:#171126;--panel2:#211735;--line:#3a2a50;--purple:#9d63ff;--pink:#f36bc8;--txt:#faf6ff;--muted:#b9abc9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38205c 0,transparent 38%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px clamp(16px,5vw,60px);border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center}.brand{font-size:1.25rem;font-weight:900}.brand em{font-style:normal;color:#c39aff}.tag{font-size:.75rem;border:1px solid #654b88;color:#ddcaff;border-radius:30px;padding:7px 11px}
+main{max-width:1150px;margin:auto;padding:34px 18px 60px}.hero{text-align:center;margin:12px auto 30px}.eyebrow{color:#d0a8ff;font-size:.75rem;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;margin:10px 0;background:linear-gradient(90deg,#fff,#caa4ff,#ff9edb);background-clip:text;color:transparent}.hero p{max-width:700px;margin:auto;color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#1b1429,#110d1c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0005}h2{font-size:1.08rem;margin:0 0 16px}.field{margin:15px 0}.field label{display:block;font-size:.86rem;font-weight:750;margin-bottom:8px}textarea,select,input{width:100%;background:#0d0917;color:var(--txt);border:1px solid #49365f;border-radius:11px;padding:12px;font:inherit}textarea{min-height:105px;resize:vertical;line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.choice{background:#100b1b;border:1px solid #49365f;color:#d9cbe9;padding:10px 5px;border-radius:10px;cursor:pointer;font-size:.8rem}.choice.active{background:#57328a;border-color:#bd91ff;color:white}.switches{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#100b1b;border:1px solid #49365f;color:#d9cbe9;padding:8px 10px;border-radius:30px;font-size:.8rem}.upload{padding:15px;border:1px dashed #7655a0;border-radius:12px;color:var(--muted);text-align:center}.primary{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(90deg,var(--purple),#d34eae);color:white;font-weight:900;font-size:1rem;cursor:pointer;margin-top:8px}.hint{font-size:.77rem;color:var(--muted);line-height:1.55}.preview{min-height:290px;border:1px solid #4a3563;border-radius:15px;background:radial-gradient(circle at 50% 35%,#422064,#171026 65%,#0d0917);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}.preview .big{font-size:3rem}.preview p{color:var(--muted);font-size:.86rem;line-height:1.5;max-width:310px}.status{display:none;margin-top:12px;padding:12px;background:#211735;border:1px solid #7655a0;border-radius:11px;font-size:.85rem;line-height:1.5}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{border:1px solid #352644;background:#141020;border-radius:14px;padding:14px}.step b{display:block;margin:6px 0}.step span{font-size:.78rem;color:var(--muted);line-height:1.45}.legal{border-left:3px solid #a77bff;padding:10px 12px;background:#171126;border-radius:7px;color:#c9badb;font-size:.78rem;line-height:1.5;margin-top:15px}footer{text-align:center;color:#81748f;padding:24px;font-size:.76rem}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.row{grid-template-columns:1fr}.card{padding:15px}}
+</style></head>
+<body>
+<header><div class="brand">✦ Anime<em>AI</em> Universe</div><div class="tag">ANIME FILM & SERIES STUDIO</div></header>
+<main>
+<section class="hero"><div class="eyebrow">FROM ONE SCENE TO A WHOLE ANIME WORLD</div><h1>Create Shorts, Episodes & Anime Films</h1><p>एक आइडिया से छोटे क्लिप, लंबे एपिसोड और कई भागों वाली Anime कहानी की योजना बनाएं। अपना original world और characters बनाएं।</p></section>
+<div class="grid">
+<section class="card">
+<h2>🎬 नया Anime प्रोजेक्ट</h2>
+<div class="field"><label>प्रोजेक्ट का प्रकार</label><div class="choices" id="types"><button class="choice active" data-v="short">Short</button><button class="choice" data-v="episode">Episode</button><button class="choice" data-v="movie">Movie</button><button class="choice" data-v="series">Series</button></div></div>
+<div class="field"><label for="story">अपनी कहानी / सीन लिखें</label><textarea id="story" placeholder="उदाहरण: एक नए शहर में रहने वाली बहादुर छात्रा को एक रहस्यमयी रोबोट दोस्त मिलता है..."></textarea></div>
+<div class="field"><label for="duration">कुल अवधि</label><select id="duration"><option value="15 सेकंड">15 सेकंड</option><option value="30 सेकंड">30 सेकंड</option><option value="1 मिनट">1 मिनट</option><option value="5 मिनट">5 मिनट</option><option value="10 मिनट">10 मिनट</option><option value="15 मिनट">15 मिनट</option><option value="30 मिनट">30 मिनट</option><option value="1 घंटा">1 घंटा</option><option value="2 घंटे">2 घंटे</option></select></div>
+<div class="row">
+<div class="field"><label for="look">Visual style</label><select id="look"><option>Japanese 2D Anime</option><option>Fantasy Adventure Anime</option><option>Comedy Anime</option><option>Action Anime</option><option>Watercolor Anime</option></select></div>
+<div class="field"><label for="language">डायलॉग भाषा</label><select id="language"><option>Hindi</option><option>Japanese-style voice (original)</option><option>English</option></select></div>
+</div>
+<div class="field"><label for="episodes">Series के एपिसोड (Series के लिए)</label><select id="episodes"><option>1</option><option>3</option><option>6</option><option>8</option><option>12</option><option>24</option></select></div>
+<div class="field"><label>कौन-कौन सी चीजें चाहिए?</label><div class="switches"><span class="chip">✓ Character consistency</span><span class="chip">✓ Voice & dialogue</span><span class="chip">✓ Background music</span><span class="chip">✓ Subtitles</span><span class="chip">✓ Scene planning</span></div></div>
+<div class="field"><label for="refimage">Reference image (वैकल्पिक)</label><div class="upload">अपनी original character / location image चुनें<input id="refimage" type="file" accept="image/png,image/jpeg,image/webp"></div></div>
+<button class="primary" id="create">Build my Anime project ✨</button>
+<p class="hint">यह अभी project-planner demo है। असली लंबा वीडियो बनाने के लिए backend में AI model, scene-by-scene generation, voice/audio, storage और video stitching जोड़ना होगा।</p>
+<div class="legal">Copyright note: अपनी original कहानी और characters बनाएं। Doraemon जैसे किसी मौजूदा शो के नाम, exact characters, आवाज़, लोगो या copied scenes की नकल करने के बजाय अपना नया character universe बनाएं।</div>
+</section>
+<section class="card">
+<h2>🌌 Project preview</h2><div class="preview" id="preview"><div><div class="big">🎞️</div><b>आपका Anime प्रोजेक्ट यहां दिखेगा</b><p>कहानी और अवधि चुनने के बाद यहां project plan और generation status दिखेगा।</p></div></div><div class="status" id="status" role="status"></div>
+</section>
+</div>
+<div class="steps">
+<div class="step">① <b>Story & characters</b><span>कहानी, character design और हर episode की रूपरेखा।</span></div>
+<div class="step">② <b>Scene-by-scene AI</b><span>छोटे clips बनेंगे; हर scene में पात्रों का रूप समान रखने की कोशिश होगी।</span></div>
+<div class="step">③ <b>Join into a film</b><span>Voice, music, subtitles और editing के बाद scenes को जोड़कर export किया जाएगा।</span></div>
+</div>
+</main><footer>AnimeAI Universe · Frontend prototype · AI generation backend not connected</footer>
+<script>
+let selected='short';document.querySelectorAll('#types .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#types .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');selected=b.dataset.v;}));
+document.getElementById('create').addEventListener('click',()=>{let story=document.getElementById('story').value.trim();let status=document.getElementById('status');if(!story){status.style.display='block';status.textContent='पहले अपनी कहानी या सीन लिखें।';return;}let duration=document.getElementById('duration').value;let eps=document.getElementById('episodes').value;status.style.display='block';status.innerHTML='आपका '+selected+' प्रोजेक्ट प्लान तैयार है। अवधि: '+duration+(selected==='series'?' · एपिसोड: '+eps:'')+'. अगला चरण: backend से scene list बनाना और AI video generation जोड़ना। अभी कोई असली वीडियो render नहीं हुआ है।';});
+</script></body></html>
